@@ -1,5 +1,3 @@
-# Excel Cheat Sheet
-
 ## 시작하기 앞서
 아래 코드들을 사용하기전에 cs 파일의 최 상단에 아래 namespace들이 포함되어있는 지 확인하세요.
 ```cs
@@ -58,3 +56,7 @@ worksheet = Excel.NewWorksheet(workbook, "new-sheet-name(optional)");
 //워크시트 삭제
 Excel.DeleteWorksheet(worksheet);
 ```
+
+### 1afw
+[[https://s.pstatic.net/static/www/mobile/edit/2020/0806/cropImg_196x196_38648209497461847.png]]
+![range](https://s.pstatic.net/static/www/mobile/edit/2020/0806/cropImg_196x196_38648209497461847.png)
