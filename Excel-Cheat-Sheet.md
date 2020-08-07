@@ -57,6 +57,43 @@ worksheet = Excel.NewWorksheet(workbook, "new-sheet-name(optional)");
 Excel.DeleteWorksheet(worksheet);
 ```
 
-### 1afw
-[[https://s.pstatic.net/static/www/mobile/edit/2020/0806/cropImg_196x196_38648209497461847.png]]
-![range](https://s.pstatic.net/static/www/mobile/edit/2020/0806/cropImg_196x196_38648209497461847.png)
+### 범위 예제
+워크북은 wb변수에 인스턴스를 가지고 있고, 시트명은 Sheet1이라고 가정.
+
+![범위 예제](/tuktak/Robowiser-Samples/blob/master/images/cell%20example1.png?raw=true)
+
+```cs
+Worksheet ws = Excel.GetWorksheet(wb, "Sheet1");
+
+//범위 선택 1 - B3:H14
+Range range = ws.Range["B3", "H14"];
+
+//범위 선택 2 - B3:H14
+range = ws.Range["B3:H14"];
+
+//범위 선택 3 - B3:H14           
+range = ws.Range[ws.GetCell(3, 2), ws.GetCell(14, 8)]; //셀 인덱스로 지정. 항상 1부터 시작합니다. 
+
+
+//값 확인
+API.LogDebug(ws.Range["B3"].Value2?.ToString()); // 1 
+
+//선택 영역 값 확인
+if (range.Value2.GetType() == typeof(Object[,]))
+{
+    Object[,] values = range.Value2; //Object형의 2차원 배열로 되어있음.
+    API.LogDebug(values.GetLength(0).ToString()); //행수 -> 12 출력
+    API.LogDebug(values.GetLength(1).ToString()); //열수 -> 7 출력
+
+    // 아래 foreach 구문은....
+    // 3행(선택영역 첫번째행 첫번째 열부터, 첫번째행 마지막열 출력
+    // 1 => 10 => 100 => ... => 1000000
+    //...
+    // 14행(선택영역 마지막행 첫번째 열부터 , 마지막행 마지막열 출력
+    // 12 => 21 => 111 => ... => 1000011
+    foreach (var item in values)
+    {
+        API.LogDebug(item?.ToString()); 
+    }
+}
+```
