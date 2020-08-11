@@ -82,8 +82,9 @@ Range range = ws.Range["B3", "H14"];
 //범위 선택 2 - B3:H14
 range = ws.Range["B3:H14"];
 
-//범위 선택 3 - B3:H14           
-range = ws.Range[ws.GetCell(3, 2), ws.GetCell(14, 8)]; //셀 인덱스로 지정. 항상 1부터 시작합니다. 
+//범위 선택 3 - B3:H14 
+//GetCell - 인덱스로 셀을 선택합니다. 항상 1부터 시작합니다.          
+range = ws.Range[ws.GetCell(3, 2), ws.GetCell(14, 8)];  
 
 
 //값 확인
