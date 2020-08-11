@@ -32,7 +32,10 @@ Workbook wb1 = Excel.OpenWorkbook("[Full File Path -전체 접근 경로(확장�
 
 //기존에 열려있는 엑셀 파일 찾기
 Workbook wb2 = Excel.FindOpenedWorkbook("[Full File Path - 전체 접근 경로(확장자 포함)]");
-
+if (wb2 == null)
+{ // 열린 것이 없으면 새로 열기
+    wb2 = Excel.OpenWorkbook("[Full File Path - 전체 접근 경로(확장자 포함)]");
+}
 
 //워크북 저장
 wb1.Save();
@@ -99,4 +102,84 @@ if (range.Value2.GetType() == typeof(Object[,]))
         API.LogDebug(item?.ToString()); 
     }
 }
+```
+### 복사 & 붙여넣기
+```cs
+//영역 복사 Range[from].Copy(Range[to])
+range.Copy(worksheet.Range["a3"]);
+//필터된 영역을 복사합니다. 
+Excel.GetFilteredRange(/*from*/worksheet).Copy(/* to */worksheet.Range["a1"]);
+
+//또는 아래와 같이 영역 복사만 한 후
+range.Copy();
+
+//pasteSpecial로 붙여넣을 수 있습니다.
+worksheet.Range["z1"].PasteSpecial();
+
+//값만 붙여넣기.
+Excel.PasteAsValue(worksheet.Range["z1"]);
+//값만 붙여넣기 2
+worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteValues);
+//서식만 붙여넣기
+worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteFormats);
+//수식만 붙여넣기
+worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteFormulas);
+
+```
+
+### 셀에 값 입력 및 삭제
+```cs
+//특정 셀에 값 입력하기
+worksheet.Range["A3"].Value2 = "test1";
+worksheet.GetCell(2, 1).Value2 = "test1"; //a2에 test1 입력
+
+//10행 전체 삭제 후 당김(아래 11행을 10행으로)
+worksheet.Range["a10"].EntireRow.Delete();
+//b열 전체 삭제 후 당김(C열을 B열로..)
+worksheet.Range["b1"].EntireColumn.Delete();
+
+//주의 아래와 같이 특정 영역 삭제후 당김
+//(마찬가지로 당겨져 올라가니 되도록 아래와 같은 형태로는 되도록 사용하지 마세요)
+//worksheet.Range["b2:i3"].Delete();
+//특정 영역 값 삭제
+worksheet.Range["a7:i9"].Value2 = null;
+```
+
+### 오토 필터
+```cs
+//오토 필터를 설정합니다.
+Excel.AddAutoFilter(worksheet);
+
+//C 칼럼에 값이 5인 항목만 필터링 합니다.
+Excel.SetAutoFilter(worksheet, 3, "5");
+
+//필터를 리셋합니다.
+Excel.ResetAutoFilter(worksheet);
+
+//D 칼럼에 2가 아닌 항목만 필터링합니다.
+Excel.SetAutoFilter(worksheet, 4, "<>2");
+//C 칼럼인 2,3,4,5,6,8중 하나인 항목만 필터링합니다.
+//주의: D를 리셋하지 않았으므로, C,D 모두 필터가 걸려있는 상태입니다.
+Excel.SetAutoFilter(worksheet, 3, new string[] { "2", "3", "4", "5", "6", "8" });
+
+
+//새로운 시트를 만들어서, 필터링된 전체 항목을 복사합니다.
+Worksheet ws2 = Excel.NewWorksheet(workbook, "sheet2");
+//필터된 영역을 복사합니다.
+Excel.GetFilteredRange(worksheet).Copy(ws2.Range["a1"]);
+```
+
+### 자동 열 높이 맞춤
+```cs
+//워크 시트 전체
+Excel.AutoFit(worksheet);
+//특정 영역(영역이 속한 열 모두)
+Excel.AutoFit(range);
+```
+
+### 기타
+```cs
+//배경색 가져오기
+var color = Excel.GetBackgroundColorARGB(worksheet.Range["b3"]);
+API.LogDebug($"color: {color.R} {color.G} {color.B} {color.A}");
 ```
