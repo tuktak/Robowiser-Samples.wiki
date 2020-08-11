@@ -14,9 +14,6 @@ using Robowiser.Extensions;
 //Excel 닫기
 Excel.CloseExcel();
 
-//여러 프로세스가 실행중일 때 전체 Excel 닫기
-API.Process.Close("excel");
-
 //다른 interop 메소드를 사용하기 위해 엑셀 앱에 접근할 때(보통은 필요하지 않습니다.
 Application excel = Excel.App;
 ```
