@@ -170,11 +170,13 @@ Excel.SetAutoFilter(worksheet, 4, "<>2");
 //주의: D를 리셋하지 않았으므로, C,D 모두 필터가 걸려있는 상태입니다.
 Excel.SetAutoFilter(worksheet, 3, new string[] { "2", "3", "4", "5", "6", "8" });
 
-
 //새로운 시트를 만들어서, 필터링된 전체 항목을 복사합니다.
 Worksheet ws2 = Excel.NewWorksheet(workbook, "sheet2");
 //필터된 영역을 복사합니다.
 Excel.GetFilteredRange(worksheet).Copy(ws2.Range["a1"]);
+
+//오토필터를 삭제합니다.
+Excel.RemoveAutoFilter(worksheet);
 ```
 
 ### 자동 열 높이 맞춤
