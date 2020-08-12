@@ -10,11 +10,11 @@ using Robowiser.Extensions;
 Excel은 App.config에 아래의 값을 표준 값으로 가집니다.
 ```xml
     <!-- 최소 너비 -->
-    <add key="ExcelAppMinimumWidth" value="800" />
+    <add key="ExcelWindowMinimumWidth" value="800" />
     <!-- 최소 높이 -->
-    <add key="ExcelAppMinimumHeight" value="600" />
-    <!-- 창이 열리면 최대화할지 여부 -->
-    <add key="ExcelAppAlwaysMaximize" value="true" />
+    <add key="ExcelWindowMinimumHeight" value="600" />
+    <!-- 창 최대화 여부 -->
+    <add key="ExcelWindowMaximize" value="true" />
 ```
 
 ## 샘플
