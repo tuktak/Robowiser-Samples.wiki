@@ -7,7 +7,7 @@ using Robowiser.Extensions;
 ```
 
 ## App.config 설정
-Excel은 App.config에 아래의 값을 표준 값으로 가집니다.
+Excel은 프로젝트 내 App.config에 아래의 값을 표준 값으로 가집니다.
 ```xml
     <!-- 최소 너비 -->
     <add key="ExcelWindowMinimumWidth" value="800" />
