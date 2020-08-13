@@ -147,7 +147,8 @@ worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteValues);
 worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteFormats);
 //수식만 붙여넣기
 worksheet.Range["z1"].PasteSpecial(XlPasteType.xlPasteFormulas);
-
+//행/열 바꿔 붙여넣기
+worksheet.Range["z3"].PasteSpecial(Transpose: true);
 ```
 
 ### 셀에 값 입력 및 삭제
