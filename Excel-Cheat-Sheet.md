@@ -88,6 +88,18 @@ range = ws.Range["B3:H14"];
 //GetCell - 인덱스로 셀을 선택합니다. 항상 1부터 시작합니다.          
 range = ws.Range[ws.GetCell(3, 2), ws.GetCell(14, 8)];  
 
+// 사용중인 범위 확인
+API.LogDebug(ws.UsedRange.Address); // $B$3:$H$14
+API.LogDebug(ws.UsedRange.Address[false, false]); // B3:H14
+API.LogDebug(ws.UsedRange.Address[RowAbsolute:false, ColumnAbsolute:false]); // B3:H14
+API.LogDebug(ws.UsedRange.Columns.Count.ToString());// 7 <- 8이 아님을 주의. A열이 비워져있으므로 7
+
+//사용중인 가장 마지막셀 접근
+API.LogDebug(Excel.GetLastCell(ws).Address); // $H$14
+API.LogDebug(Excel.GetLastCell(ws).Row.ToString());// 14
+API.LogDebug(Excel.GetLastCell(ws).Column.ToString());// 8
+API.LogDebug(Excel.GetLastCell(ws).Value2.ToString());// 1000011
+
 
 //값 확인
 API.LogDebug(ws.Range["B3"].Value2?.ToString()); // 1 
